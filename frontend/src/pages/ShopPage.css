@@ -1,0 +1,112 @@
+.shop-hero-banner {
+  background: linear-gradient(135deg, var(--rr-maroon), var(--rr-maroon-dark));
+  color: var(--rr-cream);
+  padding: 3rem 0 2.75rem;
+  text-align: center;
+}
+
+.shop-hero-banner h1 {
+  color: var(--rr-cream);
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.shop-hero-banner p {
+  margin: 0.4rem auto 0;
+  max-width: 620px;
+  color: rgba(255, 248, 231, 0.85);
+}
+
+.shop-container {
+  padding: 2.25rem 1.25rem 4.5rem;
+}
+
+.shop-toolbar {
+  padding: 1rem 1.2rem;
+  margin-bottom: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.category-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.cat-tab {
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.88rem;
+  font-weight: 600;
+  background: var(--rr-cream);
+  color: var(--rr-brown);
+  border: 1px solid var(--rr-border);
+  transition: all var(--transition-fast);
+}
+
+.cat-tab.active,
+.cat-tab:hover {
+  background: var(--rr-maroon);
+  color: var(--rr-cream);
+  border-color: var(--rr-maroon);
+}
+
+.shop-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.search-input-wrap,
+.filter-select-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border: 1.5px solid var(--rr-border);
+  border-radius: var(--radius-pill);
+  padding: 0.42rem 0.85rem;
+  background: var(--rr-white);
+}
+
+.search-input-wrap input {
+  border: none;
+  outline: none;
+  font-size: 0.88rem;
+  min-width: 190px;
+}
+
+.filter-select-wrap select,
+.sort-select {
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--rr-brown);
+  cursor: pointer;
+}
+
+.sort-select {
+  border: 1.5px solid var(--rr-border);
+  border-radius: var(--radius-pill);
+  padding: 0.48rem 0.9rem;
+  background: var(--rr-white);
+}
+
+.empty-state {
+  text-align: center;
+  padding: 3rem 1.5rem;
+}
+
+@media (max-width: 768px) {
+  .shop-filters {
+    width: 100%;
+  }
+  .search-input-wrap {
+    flex: 1;
+  }
+}

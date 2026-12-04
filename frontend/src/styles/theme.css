@@ -1,0 +1,40 @@
+:root {
+  /* Royal Ruchulu Brand Palette */
+  --rr-maroon: #641E16;
+  --rr-maroon-dark: #4B150F;
+  --rr-maroon-light: #822B21;
+  --rr-gold: #D4A64A;
+  --rr-gold-soft: #F2DFB6;
+  --rr-gold-dark: #B58832;
+  --rr-cream: #FFF8E7;
+  --rr-cream-warm: #FDF2DA;
+  --rr-white: #FFFFFF;
+  --rr-brown: #39231C;
+  --rr-brown-muted: #6E5349;
+  --rr-border: rgba(100, 30, 22, 0.12);
+  --rr-border-gold: rgba(212, 166, 74, 0.45);
+
+  /* Semantic colors */
+  --rr-success: #246A41;
+  --rr-success-bg: #EAF6EE;
+  --rr-warning: #A66509;
+  --rr-warning-bg: #FFF3DC;
+  --rr-danger: #9B1C1C;
+  --rr-danger-bg: #FDECEC;
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Shadows & Radii */
+  --shadow-sm: 0 2px 8px rgba(57, 35, 28, 0.06);
+  --shadow-md: 0 8px 24px rgba(57, 35, 28, 0.08);
+  --shadow-lg: 0 16px 40px rgba(100, 30, 22, 0.12);
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  --transition-fast: 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-smooth: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
