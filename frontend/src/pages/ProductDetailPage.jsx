@@ -12,7 +12,6 @@ import { FaPepperHot, FaWhatsapp } from 'react-icons/fa';
 import { api } from '../services/api';
 import { useCart, computeEffectiveUnitPrice } from '../context/CartContext';
 import { useStorefront } from '../context/StorefrontContext';
-import { useAuth } from '../context/AuthContext';
 import { openWhatsAppConversation } from '../utils/whatsapp';
 import ProductCard from '../components/ProductCard';
 import './ProductDetailPage.css';
@@ -21,23 +20,14 @@ export default function ProductDetailPage() {
   const { slug } = useParams();
   const { addToCart, showToast } = useCart();
   const { settings } = useStorefront();
-  const { customer } = useAuth();
 
   const [product, setProduct] = useState(null);
   const [relatedProducts, setRelatedProducts] = useState([]);
-  const [reviews, setReviews] = useState([]);
   const [selectedVariantId, setSelectedVariantId] = useState(null);
   const [selectedSpice, setSelectedSpice] = useState('');
   const [quantity, setQuantity] = useState(1);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-
-  // Review form state
-  const [reviewName, setReviewName] = useState('');
-  const [reviewLocation, setReviewLocation] = useState('');
-  const [reviewRating, setReviewRating] = useState(5);
-  const [reviewComment, setReviewComment] = useState('');
-  const [submittingReview, setSubmittingReview] = useState(false);
 
   const loadProduct = async () => {
     setLoading(true);
@@ -46,7 +36,6 @@ export default function ProductDetailPage() {
       const data = await api.getProduct(slug);
       setProduct(data.product);
       setRelatedProducts(data.relatedProducts || []);
-      setReviews(data.reviews || []);
       setSelectedVariantId(data.product.variants?.[0]?.id || null);
       const defaultSp =
         data.product.spice_level ||
@@ -137,28 +126,6 @@ export default function ProductDetailPage() {
     });
   };
 
-  const handleReviewSubmit = async (e) => {
-    e.preventDefault();
-    setSubmittingReview(true);
-    try {
-      await api.addReview(product.id, {
-        customerName: customer ? customer.full_name : reviewName,
-        location: reviewLocation,
-        rating: reviewRating,
-        comment: reviewComment,
-      });
-      showToast('Thank you for your review!');
-      setReviewComment('');
-      setReviewName('');
-      setReviewLocation('');
-      loadProduct();
-    } catch (err) {
-      showToast(err.message);
-    } finally {
-      setSubmittingReview(false);
-    }
-  };
-
   return (
     <div className="product-detail-page container">
       <Link to="/shop" className="back-link">
@@ -197,7 +164,7 @@ export default function ProductDetailPage() {
           <div className="detail-rating-row">
             <FiStar className="star-icon" />
             <strong>{Number(product.rating || 4.8).toFixed(1)}</strong>
-            <span>({product.review_count || reviews.length} customer reviews)</span>
+            <span>({product.review_count || 0})</span>
             <span
               className={`availability-pill ${
                 !isAvailable
@@ -355,98 +322,6 @@ export default function ProductDetailPage() {
           )}
         </div>
       </div>
-
-      {/* REVIEWS SECTION */}
-      <section className="detail-reviews-section">
-        <div className="grid-2">
-          <div className="card" style={{ padding: '1.5rem' }}>
-            <h2>Customer Reviews ({reviews.length})</h2>
-            {reviews.length === 0 ? (
-              <p className="muted-text">No reviews yet. Be the first to review {product.name}!</p>
-            ) : (
-              <div className="reviews-list">
-                {reviews.map((rev) => (
-                  <div key={rev.id} className="single-review-item">
-                    <div className="single-review-head">
-                      <strong>{rev.customer_name}</strong>
-                      <span className="review-stars">
-                        {Array.from({ length: rev.rating }).map((_, i) => (
-                          <FiStar key={i} className="star-icon" />
-                        ))}
-                      </span>
-                    </div>
-                    {rev.location && <small className="muted-text">{rev.location}</small>}
-                    <p>{rev.comment}</p>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-
-          <div className="card" style={{ padding: '1.5rem' }}>
-            <h2>Write a Review</h2>
-            <form onSubmit={handleReviewSubmit}>
-              {!customer && (
-                <div className="form-group">
-                  <label className="form-label">Your Name</label>
-                  <input
-                    type="text"
-                    className="form-control"
-                    required
-                    value={reviewName}
-                    onChange={(e) => setReviewName(e.target.value)}
-                    placeholder="Enter your name"
-                  />
-                </div>
-              )}
-              <div className="grid-2">
-                <div className="form-group">
-                  <label className="form-label">City (Optional)</label>
-                  <input
-                    type="text"
-                    className="form-control"
-                    value={reviewLocation}
-                    onChange={(e) => setReviewLocation(e.target.value)}
-                    placeholder="e.g. Hyderabad"
-                  />
-                </div>
-                <div className="form-group">
-                  <label className="form-label">Rating</label>
-                  <select
-                    className="form-control"
-                    value={reviewRating}
-                    onChange={(e) => setReviewRating(Number(e.target.value))}
-                  >
-                    <option value={5}>5 Stars — Excellent</option>
-                    <option value={4}>4 Stars — Very Good</option>
-                    <option value={3}>3 Stars — Good</option>
-                    <option value={2}>2 Stars — Fair</option>
-                    <option value={1}>1 Star — Needs Improvement</option>
-                  </select>
-                </div>
-              </div>
-              <div className="form-group">
-                <label className="form-label">Your Feedback</label>
-                <textarea
-                  className="form-control"
-                  rows="3"
-                  required
-                  value={reviewComment}
-                  onChange={(e) => setReviewComment(e.target.value)}
-                  placeholder="Share how you enjoyed the flavour and spice..."
-                />
-              </div>
-              <button
-                type="submit"
-                className="btn btn-primary"
-                disabled={submittingReview}
-              >
-                {submittingReview ? 'Submitting...' : 'Submit Review'}
-              </button>
-            </form>
-          </div>
-        </div>
-      </section>
 
       {/* RELATED PRODUCTS */}
       {relatedProducts.length > 0 && (

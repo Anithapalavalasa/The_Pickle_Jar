@@ -8,7 +8,6 @@ import {
   FiInstagram,
   FiPackage,
   FiShield,
-  FiStar,
   FiTag,
 } from 'react-icons/fi';
 import { FaCrown, FaMortarPestle, FaPepperHot } from 'react-icons/fa';
@@ -19,7 +18,7 @@ import PickleJarIcon from '../components/PickleJarIcon';
 import './HomePage.css';
 
 export default function HomePage() {
-  const { settings, banners, testimonials } = useStorefront();
+  const { settings, banners } = useStorefront();
   const [pickles, setPickles] = useState([]);
   const [curries, setCurries] = useState([]);
   const [spices, setSpices] = useState([]);
@@ -385,40 +384,6 @@ export default function HomePage() {
               <h3>Leak-Proof Packaging</h3>
               <p>Hygienically sealed jars and sturdy containers ensure your order arrives neat and flavour-locked.</p>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* CUSTOMER REVIEWS */}
-      <section className="section section-alt">
-        <div className="container">
-          <div className="section-header">
-            <span className="section-eyebrow">Loved By Families</span>
-            <h2 className="section-title">Customer Reviews</h2>
-          </div>
-          <div className="grid-4">
-            {(testimonials.length > 0 ? testimonials : [
-              {
-                id: 't1',
-                customer_name: 'Srinivas Rao',
-                location: 'Hyderabad',
-                rating: 5,
-                comment: 'Authentic coastal Andhra taste with customizable spice levels!',
-              },
-            ]).map((rev) => (
-              <article key={rev.id} className="review-card card">
-                <div className="review-stars">
-                  {Array.from({ length: rev.rating || 5 }).map((_, i) => (
-                    <FiStar key={i} className="star-icon" />
-                  ))}
-                </div>
-                <p className="review-quote">“{rev.comment}”</p>
-                <div className="review-author">
-                  <strong>{rev.customer_name}</strong>
-                  {rev.location && <span>{rev.location}</span>}
-                </div>
-              </article>
-            ))}
           </div>
         </div>
       </section>
